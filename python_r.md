@@ -179,10 +179,10 @@ del(dic['b'])  # { 'a': 1, 'c': 3 }
 
 ```r
 # R
-df &lt;- data.frame(id = c(&#039;A&#039;, &#039;B&#039;), age = c(12, 13))
-rownames(df) &lt;- 1:2
+df <- data.frame(id = c('A', 'B'), age = c(12, 13))
+rownames(df) <- 1:2
 
-df &lt;- read.csv(&#039;data.csv&#039;)
+df <- read.csv('data.csv')
 df$age                         # c(12, 13) i.e. vector
 data.frame(age = df$age)       # single column data.frame
                                # c.f. dplyr select
@@ -194,41 +194,78 @@ df[1:2, 1:2]                   # 1~2 rows, 1~2 columns
 ```python
 # Python
 import pandas as pd
-df = pd.DataFrame({ &#039;id&#039;: [&#039;A&#039;, &#039;B&#039;], &#039;age&#039;: [12, 13] })
+df = pd.DataFrame({ 'id': ['A', 'B'], 'age': [12, 13] })
 df.index = [1, 2]
 
-df = pd.read_csv(&#039;data.csv&#039;)
-df[&#039;id&#039;]                       # pandas Series [12, 13] i.e. vector
-df[[&#039;id&#039;]]                     # pandas DataFrame with single column
-df[[&#039;id&#039;, &#039;age&#039;]]              # 2 columns
+df = pd.read_csv('data.csv')
+df['id']                       # pandas Series [12, 13] i.e. vector
+df[['id']]                     # pandas DataFrame with single column
+df[['id', 'age']]              # 2 columns
 df[0]                          # 1st row
-df.iloc[0, 0]                  # &#039;A&#039;
+df.iloc[0, 0]                  # 'A'
 df.iloc[[0, 1], [0, 1]]        # 1~2 rows, 1~2 columns
                                # c.f. df.iloc[:, [0, 1]]
                                # c.f. df.loc for character names
 ```
-
 ## Function
 
 ### Function Definition
 
+```r
+#' Double input
+#'
+#' @param x numeric. number to be doubled
+#'
+#' @return numeric 
+#' @export
+#'
+#' @examples el.inv(iris[1:4,1:4])
+#' 
+ftn <- function(x){
+  x * 2
+}
+```
+
+```python
+def ftn(x):
+   # Double input"   
+   return x * 2;
+```
+
 ### Anonymous Function
+
+```r
+function(x, y){x + y}
+```
+
+```python
+lambda x, y: x + y;
+```
+
 
 ### Function Mapping
 
 ```r
 # R
-sapply(df$id, tolower)       # &#039;a&#039;, &#039;b&#039;
+sapply(df$id, tolower)       # 'a', 'b'
 
 library(purrr)
-df$id PIPELINEOP map(tolower)       # &#039;a&#039;, &#039;b&#039;
+df$id PIPELINEOP map(tolower)       # 'a', 'b'
 ```
 
 due to wordpress problem I write here, PIPELINEOP = %>%
 
 ```r
 # Python (by pandas)
-df[&#039;id&#039;].apply(str.lower)    # &#039;a&#039;, &#039;b&#039;
+df['id'].apply(str.lower)    # 'a', 'b'
+```
+
+c.f. anonymous function using formula
+
+```r
+# R
+library(purrr)
+xs PIPELINEOP map(~ . * 2)       # xs * 2
 ```
 
 ## Data Science
