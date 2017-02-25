@@ -1,3 +1,5 @@
+## Expressions and Statements
+
 ### Comment
 
 ```r
@@ -29,6 +31,56 @@ rep('a', 3) # 'aaa'
 2 % 7
 'a' * 3 # 'aaa'
 ```
+
+### Console Help on a Function
+
+```
+?max
+```
+
+### Method call
+
+- R: like function
+- Python: after `.`
+
+### Import library
+
+```r
+# R
+library(dplyr)
+```
+
+```python
+# Python
+import pandas as pd
+from math import radians as rad
+```
+
+### Iterations
+
+```r
+# R
+for(x in 2:7){ ... }
+
+for(x in dic){ ... }
+
+for(i in 1:nrow(df)){ ... }
+```
+
+```python
+# Python
+for i, x in enumerate(2:7):       # index and value simultaneously!
+    ...
+
+for k, v in dic.items():          # loop over dictionary
+    ...
+
+for label, row in df.iterrows():  # loop over DataFrame
+    ...
+```
+
+
+## Data Structures
 
 ### Basic Types
 
@@ -65,7 +117,6 @@ a[-1] # 2
 a[0:2] # ['a', 1]
 
 b = [a, a] # [['a', 1, 'b', 2], ['a', 1, 'b', 2]]
-
 b[0][1] # '1'
 
 a <- a + ['c', 3]       # append
@@ -74,29 +125,6 @@ del(a[-2:-1)            # delete
 
 Note that R always performs slicing, while Python mixes indexing and slicing (like R vector).
 
-### Console Help on a Function
-
-```
-?max
-```
-
-### Method call
-
-- R: like function
-- Python: after `.`
-
-### Import library
-
-```r
-# R
-library(dplyr)
-```
-
-```python
-# Python
-import pandas as pd
-from math import radians as rad
-```
 
 ### Vector, Matrix, Dataset (Table)
 
@@ -119,38 +147,6 @@ a[1]    # 2
 
 b <- np.array([1, 2], [3, 4], [5, 6])
 b[1, 1] # 4
-```
-
-### Vector Statistic
-
-- R: mean, sd, cor, ...
-- Python: numpy.mean, numpy.std, numpy.corrcoef, ...
-
-### Plot Basic
-
-```r
-# R
-plot(1:10, type='l')  # line plot
-plot(1:10)            # scatter plot (default)
-# c.f. points(1:10)
-
-hist(runif(10))       # histogram
-```
-
-```python
-# Python
-import matplotlib.pyplot as g
-g.plot(range(1, 11))  # line plot
-g.show()              # show panel
-g.clf()               # clear panel
-
-g.scatter(range(1, 11), range(1, 11))
-g.show()
-g.clf()
-
-import numpy as np
-g.hist(np.random.rand(10))
-g.show()
 ```
 
 ### Dictionary (Key-Value Store / Map / Symboltable)
@@ -183,10 +179,10 @@ del(dic['b'])  # { 'a': 1, 'c': 3 }
 
 ```r
 # R
-df <- data.frame(id = c('A', 'B'), age = c(12, 13))
-rownames(df) <- 1:2
+df &lt;- data.frame(id = c(&#039;A&#039;, &#039;B&#039;), age = c(12, 13))
+rownames(df) &lt;- 1:2
 
-df <- read.csv('data.csv')
+df &lt;- read.csv(&#039;data.csv&#039;)
 df$age                         # c(12, 13) i.e. vector
 data.frame(age = df$age)       # single column data.frame
                                # c.f. dplyr select
@@ -198,54 +194,73 @@ df[1:2, 1:2]                   # 1~2 rows, 1~2 columns
 ```python
 # Python
 import pandas as pd
-df = pd.DataFrame({ 'id': ['A', 'B'], 'age': [12, 13] })
+df = pd.DataFrame({ &#039;id&#039;: [&#039;A&#039;, &#039;B&#039;], &#039;age&#039;: [12, 13] })
 df.index = [1, 2]
 
-df = pd.read_csv('data.csv')
-df['id']                       # pandas Series [12, 13] i.e. vector
-df[['id']]                     # pandas DataFrame with single column
-df[['id', 'age']]              # 2 columns
+df = pd.read_csv(&#039;data.csv&#039;)
+df[&#039;id&#039;]                       # pandas Series [12, 13] i.e. vector
+df[[&#039;id&#039;]]                     # pandas DataFrame with single column
+df[[&#039;id&#039;, &#039;age&#039;]]              # 2 columns
 df[0]                          # 1st row
-df.iloc[0, 0]                  # 'A'
+df.iloc[0, 0]                  # &#039;A&#039;
 df.iloc[[0, 1], [0, 1]]        # 1~2 rows, 1~2 columns
                                # c.f. df.iloc[:, [0, 1]]
                                # c.f. df.loc for character names
 ```
 
-### Iterations
+## Function
 
-```r
-# R
-for(x in 2:7){ ... }
+### Function Definition
 
-for(x in dic){ ... }
-
-for(i in 1:nrow(df)){ ... }
-```
-
-```python
-# Python
-for i, x in enumerate(2:7):       # index and value simultaneously!
-    ...
-
-for k, v in dic.items():          # loop over dictionary
-    ...
-
-for label, row in df.iterrows():  # loop over DataFrame
-    ...
-```
+### Anonymous Function
 
 ### Function Mapping
 
 ```r
 # R
-sapply(df$id, tolower)       # 'a', 'b'
+sapply(df$id, tolower)       # &#039;a&#039;, &#039;b&#039;
 
 library(purrr)
-df$id %>% map(tolower)       # 'a', 'b'
+df$id PIPELINEOP map(tolower)       # &#039;a&#039;, &#039;b&#039;
 ```
+
+due to wordpress problem I write here, PIPELINEOP = %>%
 
 ```r
 # Python (by pandas)
-df['id'].apply(str.lower)    # 'a', 'b'
+df[&#039;id&#039;].apply(str.lower)    # &#039;a&#039;, &#039;b&#039;
+```
+
+## Data Science
+
+### Vector Statistic
+
+- R: mean, sd, cor, ...
+- Python: numpy.mean, numpy.std, numpy.corrcoef, ...
+
+### Plot Basic
+
+```r
+# R
+plot(1:10, type='l')  # line plot
+plot(1:10)            # scatter plot (default)
+# c.f. points(1:10)
+
+hist(runif(10))       # histogram
+```
+
+```python
+# Python
+import matplotlib.pyplot as g
+g.plot(range(1, 11))  # line plot
+g.show()              # show panel
+g.clf()               # clear panel
+
+g.scatter(range(1, 11), range(1, 11))
+g.show()
+g.clf()
+
+import numpy as np
+g.hist(np.random.rand(10))
+g.show()
 ```
