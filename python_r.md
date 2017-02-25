@@ -268,7 +268,7 @@ library(purrr)
 xs PIPELINEOP map(~ . * 2)       # xs * 2
 ```
 
-## Data Science
+## Statistics
 
 ### Vector Statistic
 
